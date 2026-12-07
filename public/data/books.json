@@ -20352,5 +20352,40 @@
     "sourceUrl": "https://books.rakuten.co.jp/rk/902fae421dad3359ada65ba7a0af97ba/",
     "source": "rakuten-kobo",
     "publishedAt": "2026-12-06T21:49:35.916Z"
+  },
+  {
+    "id": "7276000973512",
+    "slug": "7276000973512",
+    "title": "山本浩司のオートマシステム 新・でるトコ 一問一答＋要点整理 4 民事訴訟法・民事執行法・民事保全法・供託法・司法書士法・刑法・憲法 第8版",
+    "author": "山本浩司",
+    "seriesName": "オートマシリーズ 新・でるトコ",
+    "genre": "異世界・ファンタジー",
+    "tags": [
+      "山本浩司",
+      "オートマシステム",
+      "新でるトコ",
+      "司法書士試験",
+      "一問一答",
+      "民事訴訟法",
+      "要点整理",
+      "資格試験対策"
+    ],
+    "badge": "新着",
+    "color": "gold",
+    "cover": "https://thumbnail.image.rakuten.co.jp/@0_mall/rakutenkobo-ebooks/cabinet/9767/2000022599767.jpg?_ex=200x200",
+    "description": "大人気「オートマシステム」シリーズの著者・山本浩司講師による、司法書士試験合格に必須の基本知識を完璧に定着させる一問一答問題集の最新・第8版。民事訴訟法から憲法までの重要論点を徹底網羅し、効率的な得点力アップを実現します。",
+    "aiIntro": "本書は、絶大な支持を誇る「オートマシステム」の章立てに完全準拠！試験に出る重要基礎知識を確実に自分のものにするための一問一答と、直前対策にも最適な要点整理を網羅した、合格必携のインプット・アウトプット一体型問題集です。",
+    "readerTypes": [
+      "「オートマシステム」テキストを使用して司法書士試験の合格を目指し、知識の精度を上げたい受験生",
+      "通勤時間やスキマ時間を有効活用し、一問一答形式で効率よく知識の定着度を確認したい人",
+      "民事訴訟法から憲法までの重要論点を短時間で総復習し、本試験での得点力を高めたい受験生"
+    ],
+    "price": 3135,
+    "salesDate": "2026年11月28日",
+    "salesType": "0",
+    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/54d2a438.4bc4abc2.54d2a439.aa1be583/?pc=https%3A%2F%2Fbooks.rakuten.co.jp%2Frk%2F7d8f98f45ab931cfa9968a2c0c9adfad%2F&m=https%3A%2F%2Fbooks.rakuten.co.jp%2Frk%2F7d8f98f45ab931cfa9968a2c0c9adfad%2F",
+    "sourceUrl": "https://books.rakuten.co.jp/rk/7d8f98f45ab931cfa9968a2c0c9adfad/",
+    "source": "rakuten-kobo",
+    "publishedAt": "2026-12-07T03:24:52.554Z"
   }
 ]
