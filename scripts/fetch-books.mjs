@@ -287,7 +287,6 @@ async function writeIndex(books) {
     ...tagEntries.map(tag => `  <url><loc>${siteUrl}/tags/${encodeURIComponent(slugify(tag))}/</loc><changefreq>weekly</changefreq></url>`),
     ...authorEntries.map(author => `  <url><loc>${siteUrl}/authors/${encodeURIComponent(slugify(author))}/</loc><changefreq>weekly</changefreq></url>`),
     ...seriesEntries.map(series => `  <url><loc>${siteUrl}/series/${encodeURIComponent(slugify(series))}/</loc><changefreq>weekly</changefreq></url>`),
-    ...pairEntries.map(([a, b]) => `  <url><loc>${siteUrl}/compare/${pairSlug(a, b)}/</loc><changefreq>weekly</changefreq></url>`),
     ...books.map(book => `  <url><loc>${siteUrl}/works/${book.slug}/</loc><lastmod>${(book.publishedAt || new Date().toISOString()).slice(0, 10)}</lastmod><changefreq>weekly</changefreq></url>`)
   ].join('\n')
   await fs.writeFile(path.join(root, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${siteUrl}/</loc><priority>1.0</priority><changefreq>daily</changefreq></url>\n  <url><loc>${siteUrl}/new</loc><priority>0.9</priority><changefreq>daily</changefreq></url>\n${urls}\n</urlset>\n`)
@@ -1125,7 +1124,6 @@ async function writeSitemap(books, pairs, tagEntries, authorEntries, seriesEntri
   ]
 
   for (const b of books) urls.push(`/works/${b.slug}/`)
-  for (const [a, b] of pairs) urls.push(`/compare/${pairSlug(a, b)}/`)
   for (const tag of tagEntries) urls.push(`/tags/${slugify(tag)}/`)
   for (const author of authorEntries) urls.push(`/authors/${slugify(author)}/`)
   for (const series of seriesEntries) urls.push(`/series/${slugify(series)}/`)
@@ -1141,43 +1139,56 @@ ${urls.map(url => `  <url><loc>${siteUrl}${url}</loc><changefreq>daily</changefr
   // 1. robots.txt
   const robotsTxt = `User-agent: *
 Allow: /
+Disallow: /compare/*-vs-*
 
 # AI Crawlers & LLM Agents Explicit Authorization
 User-agent: GPTBot
 Allow: /
+Disallow: /compare/*-vs-*
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /compare/*-vs-*
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /compare/*-vs-*
 
 User-agent: Claude-Web
 Allow: /
+Disallow: /compare/*-vs-*
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /compare/*-vs-*
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /compare/*-vs-*
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /compare/*-vs-*
 
 User-agent: CCBot
 Allow: /
+Disallow: /compare/*-vs-*
 
 User-agent: Bytespider
 Allow: /
+Disallow: /compare/*-vs-*
 
 User-agent: Diffbot
 Allow: /
+Disallow: /compare/*-vs-*
 
 User-agent: FacebookBot
 Allow: /
+Disallow: /compare/*-vs-*
 
 User-agent: YouBot
 Allow: /
+Disallow: /compare/*-vs-*
 
 Sitemap: ${siteUrl}/sitemap.xml
 Sitemap: ${siteUrl}/sitemap/

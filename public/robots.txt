@@ -1,42 +1,55 @@
 User-agent: *
 Allow: /
+Disallow: /compare/*-vs-*
 
 # AI Crawlers & LLM Agents Explicit Authorization
 User-agent: GPTBot
 Allow: /
+Disallow: /compare/*-vs-*
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /compare/*-vs-*
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /compare/*-vs-*
 
 User-agent: Claude-Web
 Allow: /
+Disallow: /compare/*-vs-*
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /compare/*-vs-*
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /compare/*-vs-*
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /compare/*-vs-*
 
 User-agent: CCBot
 Allow: /
+Disallow: /compare/*-vs-*
 
 User-agent: Bytespider
 Allow: /
+Disallow: /compare/*-vs-*
 
 User-agent: Diffbot
 Allow: /
+Disallow: /compare/*-vs-*
 
 User-agent: FacebookBot
 Allow: /
+Disallow: /compare/*-vs-*
 
 User-agent: YouBot
 Allow: /
+Disallow: /compare/*-vs-*
 
 Sitemap: https://isekai-compas.vercel.app/sitemap.xml
 Sitemap: https://isekai-compas.vercel.app/sitemap/

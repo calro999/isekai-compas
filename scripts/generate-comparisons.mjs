@@ -494,8 +494,14 @@ export async function writeAllComparePages(books) {
   const allTasks = Array.from(tasks.values())
   console.log(`Generating ${allTasks.length} compare pages (including all existing indexing paths)...`)
 
-  // Index Page
-  const links = pairs.map(([a, b]) => `
+  // Index Page（全ペア一覧は80MB超になるため、2作品ピッカー＋人気ペアのみ掲載する）
+  const bookListJson = JSON.stringify(books.map(b => ({ s: b.slug, t: b.title }))).replace(/</g, '\\u003c')
+  const curatedPairs = pairs
+    .map(([a, b]) => ({ a, b, shared: (a.tags || []).filter(t => (b.tags || []).includes(t)).length }))
+    .filter(x => x.shared > 0)
+    .sort((x, y) => y.shared - x.shared)
+    .slice(0, 120)
+  const links = curatedPairs.map(({ a, b }) => `
     <div class="cat-card" style="background:#fff;border:1px solid #dce3d8;padding:16px;border-radius:8px;margin-bottom:12px;">
       <h3 style="font-size:16px;margin:0 0 6px;"><a href="/compare/${pairSlug(a, b)}/">${escapeXml(a.title)} VS ${escapeXml(b.title)}</a></h3>
       <p style="font-size:13px;color:var(--text-muted);margin:0;">${escapeXml(a.oneLineCatch || a.genre)} × ${escapeXml(b.oneLineCatch || b.genre)}</p>
@@ -520,10 +526,35 @@ export async function writeAllComparePages(books) {
     <div class="crumb"><a href="/">トップ</a>　/　作品比較一覧</div>
     <div class="eyebrow">WORK COMPARISON DIRECTORY</div>
     <h1>異世界作品の徹底比較・詳細レビュー</h1>
-    <p class="lead">各作品の第1話・1巻の原点ストーリーをベースに、世界観・主人公属性・読後感・作画・アニメ化実績を多角的に比較分析します。</p>
+    <p class="lead">各作品の第1話・1巻の原点ストーリーをベースに、世界観・主人公属性・読後感・作画・アニメ化実績を多角的に比較分析します。比べたい2作品を選ぶと、専用の比較ページを開きます。</p>
+    <div style="background:#fff;border:1px solid #dce3d8;border-radius:8px;padding:20px;margin-bottom:28px;">
+      <h2 style="font-size:18px;margin:0 0 12px;">🔍 2作品を選んで比較する</h2>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+        <select id="bookA" style="flex:1;min-width:220px;padding:10px;font-size:14px;"></select>
+        <span style="font-weight:bold;color:#d6a24a;">VS</span>
+        <select id="bookB" style="flex:1;min-width:220px;padding:10px;font-size:14px;"></select>
+        <button id="compareBtn" style="background:#17221f;color:#fff;border:none;padding:11px 22px;border-radius:6px;font-size:14px;cursor:pointer;">比較ページを開く</button>
+      </div>
+      <p id="compareNote" style="font-size:12.5px;color:#57655a;margin:10px 0 0;"></p>
+    </div>
+    <h2 style="font-size:20px;margin:32px 0 12px;">⭐ 人気の組み合わせ</h2>
     <div class="category-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;">${links}</div>
   </main>
   ${renderFooter()}
+  <script>
+    const BOOKS = ${bookListJson};
+    const selA = document.getElementById('bookA');
+    const selB = document.getElementById('bookB');
+    for (const b of BOOKS) { selA.add(new Option(b.t, b.s)); selB.add(new Option(b.t, b.s)); }
+    if (BOOKS.length > 1) selB.selectedIndex = 1;
+    document.getElementById('compareBtn').addEventListener('click', () => {
+      const i = selA.selectedIndex, j = selB.selectedIndex;
+      const note = document.getElementById('compareNote');
+      if (i === j) { note.textContent = '別の作品を選んでください。'; return; }
+      const first = Math.min(i, j), second = Math.max(i, j);
+      location.href = '/compare/' + BOOKS[first].s + '-vs-' + BOOKS[second].s + '/';
+    });
+  </script>
 </body>
 </html>`
   await fs.writeFile(path.join(compareDir, 'index.html'), indexHtml)
