@@ -1130,7 +1130,7 @@ async function writeSitemap(books, pairs, tagEntries, authorEntries, seriesEntri
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(url => `  <url><loc>${siteUrl}${url}</loc><changefreq>daily</changefreq><priority>${url === '/' ? '1.0' : url.includes('/compare/') ? '0.8' : '0.9'}</priority></url>`).join('\n')}
+${urls.map(url => `  <url><loc>${siteUrl}${url}</loc><lastmod>${new Date().toISOstring().slice(0, 10)}</lastmod>changefreq>daily</changefreq><priority>${url === '/' ? '1.0' : url.includes('/compare/') ? '0.8' : '0.9'}</priority></url>`).join('\n')}
 </urlset>`
 
   await fs.writeFile(path.join(root, 'public/sitemap.xml'), xml)
