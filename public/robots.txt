@@ -52,4 +52,3 @@ Allow: /
 Disallow: /compare/*-vs-*
 
 Sitemap: https://isekai-compas.vercel.app/sitemap.xml
-Sitemap: https://isekai-compas.vercel.app/sitemap/

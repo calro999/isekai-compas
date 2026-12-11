@@ -277,7 +277,7 @@ async function writeIndex(books) {
   const authorEntries = [...new Set(books.map(book => book.author).filter(Boolean))]
   const seriesEntries = [...new Set(books.map(book => book.seriesName).filter(Boolean))]
   const pairEntries = getPairs(books)
-  const urls = [
+  const urlLines = [
     '  <url><loc>' + siteUrl + '/works/</loc><priority>0.9</priority><changefreq>daily</changefreq></url>',
     '  <url><loc>' + siteUrl + '/compare/</loc><priority>0.8</priority><changefreq>weekly</changefreq></url>',
     '  <url><loc>' + siteUrl + '/tags/</loc><priority>0.8</priority><changefreq>weekly</changefreq></url>',
@@ -288,8 +288,9 @@ async function writeIndex(books) {
     ...authorEntries.map(author => `  <url><loc>${siteUrl}/authors/${encodeURIComponent(slugify(author))}/</loc><changefreq>weekly</changefreq></url>`),
     ...seriesEntries.map(series => `  <url><loc>${siteUrl}/series/${encodeURIComponent(slugify(series))}/</loc><changefreq>weekly</changefreq></url>`),
     ...books.map(book => `  <url><loc>${siteUrl}/works/${book.slug}/</loc><lastmod>${(book.publishedAt || new Date().toISOString()).slice(0, 10)}</lastmod><changefreq>weekly</changefreq></url>`)
-  ].join('\n')
-  await fs.writeFile(path.join(root, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${siteUrl}/</loc><priority>1.0</priority><changefreq>daily</changefreq></url>\n  <url><loc>${siteUrl}/new</loc><priority>0.9</priority><changefreq>daily</changefreq></url>\n${urls}\n</urlset>\n`)
+  ]
+  const urls = [...new Map(urlLines.map(line => [(line.match(/<loc>([^<]+)<\/loc>/) || [])[1] || line, line])).values()].join('\n')
+  await fs.writeFile(path.join(root, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${siteUrl}/</loc><priority>1.0</priority><changefreq>daily</changefreq></url>\n  <url><loc>${siteUrl}/new/</loc><priority>0.9</priority><changefreq>daily</changefreq></url>\n${urls}\n</urlset>\n`)
   const latest = books.slice(-20).reverse().map(book => `    <item><title>${escapeXml(book.title)}</title><link>${siteUrl}/works/${book.slug}/</link><description>${escapeXml(book.description)}</description><pubDate>${new Date(book.publishedAt || Date.now()).toUTCString()}</pubDate></item>`).join('\n')
   await fs.writeFile(path.join(root, 'public/rss.xml'), `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>異世界コンパス｜新刊情報</title><link>${siteUrl}/new</link><description>異世界漫画・小説の新刊情報</description>\n${latest}\n</channel></rss>\n`)
   for (const book of books) {
@@ -1106,35 +1107,42 @@ async function writeCategoryPages(books, tagEntries, authorEntries, seriesEntrie
 }
 
 async function writeSitemap(books, pairs, tagEntries, authorEntries, seriesEntries) {
-  const urls = [
-    '/',
-    '/works/',
-    '/new/',
-    '/tags/',
-    '/authors/',
-    '/series/',
-    '/compare/',
-    '/features/',
-    '/features/slowlife-10/',
-    '/features/monster-reincarnation-10/',
-    '/features/territory-management-10/',
-    '/features/cheat-musou-10/',
-    '/features/banished-underdog-10/',
-    '/features/villainess-reincarnation-10/'
-  ]
-
-  for (const b of books) urls.push(`/works/${b.slug}/`)
-  for (const tag of tagEntries) urls.push(`/tags/${slugify(tag)}/`)
-  for (const author of authorEntries) urls.push(`/authors/${slugify(author)}/`)
-  for (const series of seriesEntries) urls.push(`/series/${slugify(series)}/`)
+  const today = new Date().toISOString().slice(0, 10)
+  const entries = []
+  const seen = new Set()
+  const add = (url, priority, changefreq, lastmod) => {
+    if (seen.has(url)) return
+    seen.add(url)
+    entries.push({ url, priority, changefreq, lastmod })
+  }
+  const validDate = (value) => {
+    const date = String(value || '').slice(0, 10)
+    return /^\d{4}-\d{2}-\d{2}$/.test(date) && date <= today ? date : ''
+  }
+  add('/', '1.0', 'daily', today)
+  add('/works/', '0.9', 'daily', today)
+  add('/new/', '0.9', 'daily', today)
+  add('/tags/', '0.7', 'weekly', '')
+  add('/authors/', '0.7', 'weekly', '')
+  add('/series/', '0.7', 'weekly', '')
+  add('/compare/', '0.8', 'weekly', '')
+  add('/features/', '0.9', 'weekly', '')
+  for (const slug of ['slowlife-10', 'monster-reincarnation-10', 'territory-management-10', 'cheat-musou-10', 'banished-underdog-10', 'villainess-reincarnation-10']) {
+    add(`/features/${slug}/`, '0.9', 'weekly', '')
+  }
+  for (const b of books) add(`/works/${b.slug}/`, '0.8', 'weekly', validDate(b.publishedAt) || validDate(b.salesDate))
+  for (const tag of tagEntries) add(`/tags/${slugify(tag)}/`, '0.5', 'weekly', '')
+  for (const author of authorEntries) add(`/authors/${slugify(author)}/`, '0.6', 'weekly', '')
+  for (const series of seriesEntries) add(`/series/${slugify(series)}/`, '0.6', 'weekly', '')
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(url => `  <url><loc>${siteUrl}${url}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>changefreq>daily</changefreq><priority>${url === '/' ? '1.0' : url.includes('/compare/') ? '0.8' : '0.9'}</priority></url>`).join('\n')}
-</urlset>`
+${entries.map(e => `  <url><loc>${siteUrl}${e.url}</loc>${e.lastmod ? `<lastmod>${e.lastmod}</lastmod>` : ''}<changefreq>${e.changefreq}</changefreq><priority>${e.priority}</priority></url>`).join('\n')}
+</urlset>
+`
 
   await fs.writeFile(path.join(root, 'public/sitemap.xml'), xml)
-  console.log(`Generated sitemap.xml with ${urls.length} URLs.`)
+  console.log(`Generated sitemap.xml with ${entries.length} URLs.`)
 
   // 1. robots.txt
   const robotsTxt = `User-agent: *
@@ -1191,7 +1199,6 @@ Allow: /
 Disallow: /compare/*-vs-*
 
 Sitemap: ${siteUrl}/sitemap.xml
-Sitemap: ${siteUrl}/sitemap/
 `
   await fs.writeFile(path.join(root, 'public/robots.txt'), robotsTxt)
 
