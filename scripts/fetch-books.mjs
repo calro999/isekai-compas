@@ -1313,7 +1313,7 @@ ${(b.readerTypes || []).map(r => `- ${r}`).join('\n')}
   const indexNowKey = '42279cb58d5140839e552ac53b0b69ee'
   await fs.writeFile(path.join(root, `public/${indexNowKey}.txt`), indexNowKey)
 
-  await submitIndexNow(urls, indexNowKey)
+  // IndexNow submission is handled after git push via scripts/ping-indexnow.mjs
 }
 
 async function submitIndexNow(urlList, indexNowKey) {
