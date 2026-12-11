@@ -30,6 +30,10 @@
     {
       "source": "/new/",
       "destination": "/new/index.html"
+    },
+    {
+      "source": "/rankings/",
+      "destination": "/rankings/index.html"
     }
   ],
   "headers": [
@@ -41,6 +45,48 @@
           "value": "noindex"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/works/7275000879170/",
+      "destination": "/works/",
+      "permanent": true
+    },
+    {
+      "source": "/works/4335657000440/",
+      "destination": "/works/",
+      "permanent": true
+    },
+    {
+      "source": "/works/4335710000120/",
+      "destination": "/works/",
+      "permanent": true
+    },
+    {
+      "source": "/works/4335844000080/",
+      "destination": "/works/",
+      "permanent": true
+    },
+    {
+      "source": "/works/7275000879170",
+      "destination": "/works/",
+      "permanent": true
+    },
+    {
+      "source": "/works/4335657000440",
+      "destination": "/works/",
+      "permanent": true
+    },
+    {
+      "source": "/works/4335710000120",
+      "destination": "/works/",
+      "permanent": true
+    },
+    {
+      "source": "/works/4335844000080",
+      "destination": "/works/",
+      "permanent": true
     }
   ]
 }
