@@ -118,7 +118,9 @@ function renderFooter() {
 }
 
 export function pairSlug(a, b) {
-  return `${a.slug}-vs-${b.slug}`
+  const first = String(a.slug) < String(b.slug) ? a : b
+  const second = String(a.slug) < String(b.slug) ? b : a
+  return `${first.slug}-vs-${second.slug}`
 }
 
 export function getPairs(books) {
