@@ -87,6 +87,36 @@
       "source": "/works/4335844000080",
       "destination": "/works/",
       "permanent": true
+    },
+    {
+      "source": "/works/7275000946647/",
+      "destination": "/works/",
+      "permanent": true
+    },
+    {
+      "source": "/works/7275000946647",
+      "destination": "/works/",
+      "permanent": true
+    },
+    {
+      "source": "/works/7275000946521/",
+      "destination": "/works/",
+      "permanent": true
+    },
+    {
+      "source": "/works/7275000946521",
+      "destination": "/works/",
+      "permanent": true
+    },
+    {
+      "source": "/works/6671313919154/",
+      "destination": "/works/",
+      "permanent": true
+    },
+    {
+      "source": "/works/6671313919154",
+      "destination": "/works/",
+      "permanent": true
     }
   ]
 }
