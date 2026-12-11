@@ -455,6 +455,19 @@ export function buildComparePageHtml(a, b, targetSlug = null) {
 
     <h2 style="font-size:20px;margin:32px 0 12px;">🏷️ 共通タグ・キーワード</h2>
     <div style="margin-bottom:32px;">${sharedTagsHtml}</div>
+
+    <section style="background:#fff;border:1px solid var(--border-color);border-radius:8px;padding:20px;margin-bottom:32px;" aria-label="注目作品ガイド">
+      <h2 style="font-size:18px;margin:0 0 12px;border:none;padding:0;">📚 注目の人気作品・詳細ガイド</h2>
+      <ul style="margin:0;padding-left:20px;line-height:1.9;font-size:14px;">
+        <li><a href="/works/tensei-shita-aniue-30/">転生した兄上は三〇番目の兄上です（なろう発・あらすじ／試し読み）</a></li>
+        <li><a href="/works/shinitagari-no-oujo/">死にたがりの王女（あらすじ・見どころ・試し読み）</a></li>
+        <li><a href="/works/4988601550993/">薬屋のひとりごと（あらすじ・人間関係・最新刊まとめ）</a></li>
+        <li><a href="/works/8916131887423/">異世界主従ハーレム生活（あらすじ・試し読み）</a></li>
+        <li><a href="/works/seed-houro-meshi/">とんでもスキルで異世界放浪メシ（試し読み・最新刊・全巻一覧）</a></li>
+        <li><a href="/works/6474824019059/">黒の召喚士 26（最新刊・刊行状況・試し読み情報）</a></li>
+        <li><a href="/works/5190000879186/">断罪の吸血姫4（あらすじ・試し読み・最新刊情報）</a></li>
+      </ul>
+    </section>
   </main>
   ${renderFooter()}
 </body>
