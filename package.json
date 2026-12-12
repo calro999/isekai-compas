@@ -10,7 +10,8 @@
     "seed:books": "node scripts/fetch-books.mjs --seed",
     "sync:books": "node scripts/fetch-books.mjs",
     "generate:compare": "node scripts/generate-comparisons.mjs",
-    "build-local": "vite build"
+    "build-local": "vite build",
+    "check:jsx": "python3 scripts/check-jsx.py"
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",
