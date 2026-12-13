@@ -477,7 +477,7 @@ function renderHeader(activePath = '') {
           <a href="/compare/" class="${activePath === '/compare/' ? 'active' : ''}">比較</a>
         </nav>
       </div>
-    </header>
+    </header><div style="max-width:1080px;margin:0 auto;padding:8px 20px 0;font-size:12px;color:#5f6c62;">【PR】 本ページには広告リンクが含まれます。</div>
   `
 }
 
@@ -605,7 +605,7 @@ function renderBookCard(book) {
         <div class="card-tags">${tagsHtml}</div>
         <div class="card-bottom">
           <span>発売: ${escapeXml(book.salesDate || '')}</span>
-          <a class="card-btn" href="/works/${book.slug}/">詳細を見る ↗</a>
+          <a class="card-btn" href="/works/${book.slug}/">詳細を見る ↗</a><a class="card-btn" href="${escapeXml(book.affiliateUrl)}" rel="sponsored nofollow noopener" target="_blank">楽天Koboで試し読み ↗</a>
         </div>
       </div>
     </article>
@@ -1089,12 +1089,12 @@ async function writeCategoryPages(books, tagEntries, authorEntries, seriesEntrie
 
   // 1b. ランキング (/rankings/) - 新着順の注目作品30選 + 人気作品ピックアップ
   const rankingBooks = [...uniqueBooks].sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''))).slice(0, 30)
-  const rankingCards = rankingBooks.map((book, i) => `<div class="book-card"><a href="/works/${book.slug}/" style="display:block;text-decoration:none"><div class="cover-wrap"><img src="${escapeXml(book.cover)}" alt="${escapeXml(book.title)}の表紙" loading="lazy"></div><div class="info"><div class="title">${i + 1}位 ${escapeXml(book.title)}</div><div class="author">${escapeXml(book.author)}</div><div class="date">${escapeXml(book.salesDate || '')}</div></div></a></div>`).join('')
+  const rankingCards = rankingBooks.map((book, i) => `<div class="book-card"><a href="/works/${book.slug}/" style="display:block;text-decoration:none"><div class="cover-wrap"><img src="${escapeXml(book.cover)}" alt="${escapeXml(book.title)}の表紙" loading="lazy"></div><div class="info"><div class="title">${i + 1}位 ${escapeXml(book.title)}</div><div class="author">${escapeXml(book.author)}</div><div class="date">${escapeXml(book.salesDate || '')}</div></div></a><a href="${escapeXml(book.affiliateUrl)}" rel="sponsored nofollow noopener" target="_blank" style="display:block;text-align:center;padding:10px;font-weight:bold;">楽天Koboで試し読み ↗</a></div>`).join('')
   const prioritySlugs = ['tensei-shita-aniue-30', 'shinitagari-no-oujo', '4988601550993', '8916131887423', 'seed-houro-meshi', '6474824019059', '5190000879186', 'mob-na-ore-no-gyakuten-jinsei', '4310000912968', '7275000946591', '6671313919110', '8910131458152', '8924000933991', 'konosuba-1', '4333912900320']
   const priorityCards = prioritySlugs
     .map(s => books.find(b => String(b.slug) === s))
     .filter(Boolean)
-    .map(book => `<div class="book-card"><a href="/works/${book.slug}/" style="display:block;text-decoration:none"><div class="cover-wrap"><img src="${escapeXml(book.cover)}" alt="${escapeXml(book.title)}の表紙" loading="lazy"></div><div class="info"><div class="title">${escapeXml(book.title)}</div><div class="author">${escapeXml(book.author)}</div><div class="date">${escapeXml(book.salesDate || '')}</div></div></a></div>`)
+    .map(book => `<div class="book-card"><a href="/works/${book.slug}/" style="display:block;text-decoration:none"><div class="cover-wrap"><img src="${escapeXml(book.cover)}" alt="${escapeXml(book.title)}の表紙" loading="lazy"></div><div class="info"><div class="title">${escapeXml(book.title)}</div><div class="author">${escapeXml(book.author)}</div><div class="date">${escapeXml(book.salesDate || '')}</div></div></a><a href="${escapeXml(book.affiliateUrl)}" rel="sponsored nofollow noopener" target="_blank" style="display:block;text-align:center;padding:10px;font-weight:bold;">楽天Koboで試し読み ↗</a></div>`)
     .join('')
   const rankingsHtml = `<!doctype html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>異世界漫画・ラノベ ランキング｜新着・注目作品30選｜異世界コンパス</title><meta name="description" content="異世界転生・なろう系の漫画とライトノベルの新着・注目作品ランキング30選。各作品のあらすじ、試し読み、最新刊情報を紹介します。"><link rel="canonical" href="${siteUrl}/rankings/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><style>${commonStyle}</style>${commonGaHead}</head><body>${renderHeader('/rankings/')}<main><div class="crumb"><a href="/">トップ</a>　/　ランキング</div><div class="eyebrow">RANKING</div><h1>異世界漫画・ラノベ ランキング（新着・注目30選）</h1><p class="lead">最近追加された注目作品を新着順に紹介します。気になる作品は詳細ページで試し読みと最新刊情報を確認できます。</p><div class="book-cards-grid">${rankingCards}</div>${priorityCards ? `<h2 style="margin-top:48px;">🔥 検索で人気の注目作品ピックアップ</h2><div class="book-cards-grid">${priorityCards}</div>` : ''}<h2 style="margin-top:48px;">ランキングの見方と作品の選び方</h2><p style="line-height:1.9;">上段は最近追加された作品の新着順、下段は検索で多く読まれている注目作品です。気分で選ぶなら、悪役令嬢・ざまぁ系は<a href="/features/villainess-reincarnation-10/">悪役令嬢特集</a>、のんびり読みたい日は<a href="/features/slowlife-10/">スローライフ特集</a>、主人公の成り上がりを追いたい場合は<a href="/features/banished-underdog-10/">追放・成り上がり特集</a>から入ると外しにくくなります。</p><h2>よくある質問（FAQ）</h2><h3>Q. このランキングは何を基準にしていますか。</h3><p>新着順の注目30選と、検索で読まれている作品のピックアップで構成しています。売上ランキングではありません。</p><h3>Q. 試し読みはどこでできますか。</h3><p>各作品ページから楽天Koboの販売ページへ進めます。試し読みの対象巻と期間は販売ページの表示が最新です。</p><h3>Q. 最新刊の発売日はどこで確認できますか。</h3><p>作品ページの書誌情報に掲載巻の発売日を表示しています。続刊予定は出版社・販売ページの発表を確認してください。</p><p style="margin-top:32px;"><a href="/works/">全作品一覧を見る</a>　<a href="/features/">おすすめ特集を見る</a>　<a href="/new/">新刊一覧を見る</a></p></main>${renderFooter()}</body></html>`
   await write('rankings', rankingsHtml)
@@ -1135,6 +1135,7 @@ async function writeCategoryPages(books, tagEntries, authorEntries, seriesEntrie
           <p style="font-size:11px; margin-top:8px; line-height:1.5; color:#5f6c62;">「${escapeXml(book.seriesName || book.title)}」の最新刊は <b>${escapeXml(book.salesDate)}</b> に発売予定です。</p>
         </div>
       </a>
+      <a class="card-btn" href="${escapeXml(book.affiliateUrl)}" rel="sponsored nofollow noopener" target="_blank">楽天Koboで試し読み ↗</a>
     </div>
   `
 

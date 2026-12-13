@@ -148,7 +148,7 @@ function renderHeader(activePath = '') {
           <a href="/compare/" class="${activePath === '/compare/' ? 'active' : ''}">比較</a>
         </nav>
       </div>
-    </header>
+    </header><div style="max-width:1080px;margin:0 auto;padding:8px 20px 0;font-size:12px;color:#5f6c62;">【PR】 本ページには広告リンクが含まれます。</div>
   `
 }
 
