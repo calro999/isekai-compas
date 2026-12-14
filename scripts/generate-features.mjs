@@ -41243,6 +41243,12 @@ export async function buildFeaturePages() {
       const existing = existingMap.get(feature.slug)
       resolvedFeatures.push({
         ...feature,
+        // curated-features.json側で補完された項目（guideSections/leadText等）を
+        // 定義側に無い場合に保持し、再生成でガイド欠落・巻き戻しを起こさない
+        ...(existing.guideSections && !feature.guideSections ? { guideSections: existing.guideSections } : {}),
+        ...(existing.leadText && !feature.leadText ? { leadText: existing.leadText } : {}),
+        ...(existing.faq && !(feature.faq && feature.faq.length) ? { faq: existing.faq } : {}),
+        ...(existing.ranking && !(feature.ranking && feature.ranking.length) ? { ranking: existing.ranking } : {}),
         resolvedItems: existing.resolvedItems || []
       })
       continue
@@ -41497,7 +41503,7 @@ ${renderHeader('/features/')}
   ${(f.ranking || []).length > 0 ? `
   <section class="ranking-section" id="ranking">
     <h2 class="ranking-main-title">管理人の私的ランキング</h2>
-    <p class="ranking-intro">今回ご紹介した${items.length}作品の中から、管理人が特に「まずはここから読んでほしい！」と熱烈におすすめしたいTOP3を私的ランキングとして選定しました。</p>
+    <p class="ranking-intro">今回ご紹介した珠玉の${items.length}作品の中から、管理人が特に「まずはここから読んでほしい！」と熱烈におすすめしたいTOP3を私的ランキングとして選定しました。</p>
     <div class="ranking-cards">
       ${rankingCardsHtml}
     </div>
