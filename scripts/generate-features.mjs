@@ -23,7 +23,9 @@ await loadEnv()
 
 const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms))
 const buildAffiliateUrl = (itemUrl, affiliateId) => `https://hb.afl.rakuten.co.jp/hgc/${affiliateId}/?pc=${encodeURIComponent(itemUrl)}&m=${encodeURIComponent(itemUrl)}`
-const escapeXml = value => String(value).replace(/[<>&'"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[c]))
+const escapeXml = value => String(value ?? '').replace(/[<>&'"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[c]))
+// guideSections本文中の [[ラベル|/features/slug/]] を内部リンクへ変換する（2026-12-14 薄い記事リメイク）
+const renderGuideText = value => escapeXml(value).replace(/\[\[([^|\]]+)\|(\/[a-z0-9\/-]+)\]\]/g, '<a href="$2">$1</a>')
 
 const GA_ID = 'G-5WYW3QMS4V'
 const commonGaHead = `<!-- Google Analytics -->
@@ -41346,7 +41348,7 @@ ${renderFooter()}
     // ユーザー指定構成: 作品名をh2、h3簡単なあらすじ、h3オススメな理由
     const itemsHtml = items.map((item, idx) => {
       const displayTitle = item.customTitle || item.title || item.rakutenTitle || item.keyword
-      const displayReview = item.recommendReason || item.recommendation || item.review || ''
+      const displayReview = item.recommendReason || item.recommendation || item.review || item.hook || item.highlight || ''
       const pointsList = item.points || item.highlights || []
       const pointsHtml = pointsList.length > 0 ? `
         <div class="points-box">
@@ -41370,13 +41372,13 @@ ${renderFooter()}
           </div>
           <div class="work-meta">
             <ul class="work-meta-list">
-              <li><strong>著者 / イラスト：</strong> ${escapeXml(item.author)}</li>
+              <li><strong>著者 / イラスト：</strong> ${escapeXml(item.author || '詳細参照')}</li>
               ${item.salesDate ? `<li><strong>発売日：</strong> ${escapeXml(item.salesDate)}</li>` : ''}
               ${item.price ? `<li><strong>参考価格：</strong> ¥${item.price.toLocaleString()}</li>` : ''}
               <li><strong>配信ストア：</strong> 楽天Kobo 電子書籍ストア</li>
             </ul>
             <div>
-              <a class="rakuten-btn" href="${escapeXml(item.affiliateUrl)}" rel="sponsored nofollow noopener" target="_blank">
+              <a class="rakuten-btn" href="${escapeXml(item.affiliateUrl || item.itemUrl || '#')}" rel="sponsored nofollow noopener" target="_blank">
                 <span>楽天Koboで読む・詳細を見る ↗</span>
               </a>
             </div>
@@ -41385,7 +41387,7 @@ ${renderFooter()}
 
         <div class="feature-content-box">
           <h3>簡単なあらすじ</h3>
-          <p>${escapeXml(item.synopsis)}</p>
+          <p>${escapeXml(item.synopsis || item.detailedReview || item.reason || '')}</p>
 
           <h3>オススメな理由（読者目線レビュー）</h3>
           <p>${escapeXml(displayReview)}</p>
@@ -41395,6 +41397,14 @@ ${renderFooter()}
       </section>
       `
     }).join('')
+
+    const guideHtml = (f.guideSections || []).map(sec => `
+      <section class="faq-section" style="margin-top:32px;">
+        <h2>${escapeXml(sec.heading)}</h2>
+        <p style="font-size:15px;line-height:1.9;color:#2a3830;">${renderGuideText(sec.text)}</p>
+      </section>
+    `).join('')
+    const leadTextHtml = f.leadText && f.leadText !== f.description ? `<div class="lead" style="margin-top:-12px;">${escapeXml(f.leadText)}</div>` : ''
 
     // ユーザー指定構成: h2「管理人の私的ランキング」、h3「〇〇が1位」理由を書く、h3「△△が2位」理由を書く、h3「xxが3位」理由を書く
     const getRankClass = (rank) => rank === 1 ? 'gold' : rank === 2 ? 'silver' : 'bronze'
@@ -41468,12 +41478,13 @@ ${renderHeader('/features/')}
   <div class="eyebrow">${escapeXml(f.eyecatchBadge || 'SPECIAL FEATURE 10 SELECTION')}</div>
   <h1>${escapeXml(f.title)}</h1>
   <div class="lead">${escapeXml(f.description)}</div>
+  ${leadTextHtml}
 
   <div class="toc-box">
     <div class="toc-title">✦ この記事で紹介する10作品＆目次</div>
     <ul class="toc-list">
       ${tocHtml}
-      <li><a href="#ranking" style="font-weight:bold;color:#8b672d;">★ 管理人の私的ランキングTOP3</a></li>
+      ${(f.ranking || []).length > 0 ? '<li><a href="#ranking" style="font-weight:bold;color:#8b672d;">★ 管理人の私的ランキングTOP3</a></li>' : ''}
     </ul>
   </div>
 
@@ -41481,14 +41492,16 @@ ${renderHeader('/features/')}
     ${itemsHtml}
   </div>
 
+  ${guideHtml}
+
+  ${(f.ranking || []).length > 0 ? `
   <section class="ranking-section" id="ranking">
     <h2 class="ranking-main-title">管理人の私的ランキング</h2>
-    <p class="ranking-intro">今回ご紹介した珠玉の10作品の中から、管理人が特に「まずはここから読んでほしい！」と熱烈におすすめしたいTOP3を私的ランキングとして選定しました。</p>
-    
+    <p class="ranking-intro">今回ご紹介した${items.length}作品の中から、管理人が特に「まずはここから読んでほしい！」と熱烈におすすめしたいTOP3を私的ランキングとして選定しました。</p>
     <div class="ranking-cards">
       ${rankingCardsHtml}
     </div>
-  </section>
+  </section>` : ''}
 
   <div style="background:#fcf9f2; border:1px solid #ebd9b5; border-left:5px solid #bf0000; border-radius:8px; padding:22px; margin:40px 0; box-shadow:0 2px 10px rgba(0,0,0,0.03);">
     <div style="display:flex; align-items:center; gap:8px; font-weight:bold; font-size:16px; color:#17221f; margin-bottom:8px;">
