@@ -9,6 +9,7 @@
 - [新刊](https://isekai-compas.vercel.app/new/): 新着・最新発売
 - [タグ一覧](https://isekai-compas.vercel.app/tags/): 作品をテーマ・属性別に検索
 - [作者一覧](https://isekai-compas.vercel.app/authors/): 作者から検索
+- [転生したら机の上に相棒がいた件。契約したのは手のひらAIでした](https://isekai-compas.vercel.app/features/ai-desk-partner-htc-vivee/): 異世界転生小説風ストーリーコラム（物語はフィクション）。手のひらAIパートナーHTC VIVEEの公式仕様と注意点
 
 ## 登録作品データベース (全512シリーズ)
 

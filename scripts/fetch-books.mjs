@@ -1447,7 +1447,7 @@ Sitemap: ${siteUrl}/sitemap.xml
 - [全作品一覧](${siteUrl}/works/): 全異世界作品のデータベース一覧
 - [新刊・最新発売情報](${siteUrl}/new/): 最新刊および1週間以内の予約・発売予定作品
 - [おすすめ特集一覧](${siteUrl}/features/): 主人公最強・スローライフ・頭脳戦などのテーマ別厳選作品
-- [相棒キャラが現実の机にいたら。育つ個性と話せる小さな存在](${siteUrl}/features/ai-desk-partner-htc-vivee/): 相棒もの好き向けコラム。手のひらAIパートナーHTC VIVEEの公式仕様と注意点
+- [転生したら机の上に相棒がいた件。契約したのは手のひらAIでした](${siteUrl}/features/ai-desk-partner-htc-vivee/): 異世界風ストーリーコラム。手のひらAIパートナーHTC VIVEEの公式仕様と注意点
 - [作品徹底比較](${siteUrl}/compare/): 第1話原点ストーリー・設定・読後感の2作品比較レビュー
 - [タグから探す](${siteUrl}/tags/): 設定・世界観・ジャンル別タグ一覧
 - [作者一覧](${siteUrl}/authors/): 人気ライトノベル・漫画作家ディレクトリ
