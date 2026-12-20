@@ -41328,6 +41328,7 @@ ${renderHeader('/features/')}
   <p class="lead">スローライフ、人外転生、内政・領地経営、チート無双、追放成り上がり、悪役令嬢など、読者の「今読みたい気分」に合わせて厳選した異世界ラノベ10選特集です。全作品のあらすじ、読者目線レビュー、管理人の私的ランキングをお届けします。</p>
 
   <div class="features-grid">
+    <div class="feature-hub-card"><span class="feature-hub-badge">相棒もの好き向けコラム</span><h2 class="feature-hub-title"><a href="/features/ai-desk-partner-htc-vivee/">相棒キャラが現実の机にいたら。育つ個性と話せる小さな存在</a></h2><p class="feature-hub-desc">従魔や相棒キャラが好きな人へ。なでると表情が変わり、個性が育つ手のひらサイズのAIパートナー「HTC VIVEE」を、公式仕様と注意点（18歳以上・専用アプリ必須・価格）まで正直に整理しました。</p><a class="feature-hub-btn" href="/features/ai-desk-partner-htc-vivee/">コラムを読む →</a></div>
     ${hubCardsHtml}
   </div>
 </main>

@@ -6,6 +6,7 @@
 ## サイト構造・主要ページ
 - [トップ](https://isekai-compas.vercel.app/): 異世界作品のおすすめ
 - [全作品](https://isekai-compas.vercel.app/works/): 作品詳細一覧
+- [相棒キャラが現実の机にいたら。育つ個性と話せる小さな存在](https://isekai-compas.vercel.app/features/ai-desk-partner-htc-vivee/): 相棒もの好き向けコラム。手のひらAIパートナーHTC VIVEEの公式仕様と注意点
 - [新刊](https://isekai-compas.vercel.app/new/): 新着・最新発売
 - [タグ一覧](https://isekai-compas.vercel.app/tags/): 作品をテーマ・属性別に検索
 - [作者一覧](https://isekai-compas.vercel.app/authors/): 作者から検索
