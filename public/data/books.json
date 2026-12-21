@@ -33566,5 +33566,40 @@
     "sourceUrl": "https://books.rakuten.co.jp/rk/c194e63d51fb371d9bebfa9ab9f9cc05/",
     "source": "rakuten-kobo",
     "publishedAt": "2026-12-21T08:48:56.776Z"
+  },
+  {
+    "id": "4320000973948",
+    "slug": "4320000973948",
+    "title": "逆転劇！〜悪役令嬢にお任せあれ〜【マイクロ】（１）",
+    "author": "天壱/ナッツ",
+    "seriesName": "逆転劇！〜悪役令嬢にお任せあれ〜【マイクロ】",
+    "genre": "異世界・ファンタジー",
+    "tags": [
+      "乙女ゲーム転生",
+      "悪役令嬢",
+      "音楽魔法",
+      "異世界ファンタジー",
+      "歌唱力",
+      "プロデュース",
+      "シニヴィスの女神",
+      "シニヴィズ"
+    ],
+    "badge": "新着",
+    "color": "gold",
+    "cover": "https://thumbnail.image.rakuten.co.jp/@0_mall/rakutenkobo-ebooks/cabinet/4956/2000022604956.jpg?_ex=200x200",
+    "description": "乙女ゲーム「シニヴィスの女神」の世界に転生した主人公が、歌の力で魔力を回復させる部隊「シニヴィズ」を率い、運命を切り開く異世界転生ファンタジー。天壱とナッツが紡ぐ、音楽と魔法が織りなす感動の物語。",
+    "aiIntro": "乙女ゲームの世界へ転生し、歌の力で魔力を操る主人公のプロデュースストーリー。音楽と魔法が融合した、予測不能な展開にご期待ください。",
+    "readerTypes": [
+      "音楽と魔法が織りなす異世界転生ストーリーに魅了されたい方",
+      "歌の力で運命を切り開く主人公の活躍を見たい方",
+      "乙女ゲームの世界観で繰り広げられる、逆転劇と感動のドラマがお好きな方"
+    ],
+    "price": 165,
+    "salesDate": "2026年12月10日",
+    "salesType": "0",
+    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/54d2a438.4bc4abc2.54d2a439.aa1be583/?pc=https%3A%2F%2Fbooks.rakuten.co.jp%2Frk%2Fcb8cf5a533b436a6ab57bad2041f8aaa%2F&m=https%3A%2F%2Fbooks.rakuten.co.jp%2Frk%2Fcb8cf5a533b436a6ab57bad2041f8aaa%2F",
+    "sourceUrl": "https://books.rakuten.co.jp/rk/cb8cf5a533b436a6ab57bad2041f8aaa/",
+    "source": "rakuten-kobo",
+    "publishedAt": "2026-12-21T19:48:37.343Z"
   }
 ]
