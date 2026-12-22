@@ -41328,7 +41328,7 @@ ${renderHeader('/features/')}
   <p class="lead">スローライフ、人外転生、内政・領地経営、チート無双、追放成り上がり、悪役令嬢など、読者の「今読みたい気分」に合わせて厳選した異世界ラノベ10選特集です。全作品のあらすじ、読者目線レビュー、管理人の私的ランキングをお届けします。</p>
 
   <div class="features-grid">
-    <div class="feature-hub-card"><span class="feature-hub-badge">異世界風ストーリーコラム</span><h2 class="feature-hub-title"><a href="/features/ai-desk-partner-htc-vivee/">転生したら机の上に相棒がいた件。契約したのは手のひらAIでした</a></h2><p class="feature-hub-desc">転生したら机の上に小さな相棒がいた。異世界風の物語で、なでると表情が変わり個性が育つ手のひらAI「HTC VIVEE」を紹介。物語はフィクション、仕様と注意点（18歳以上・専用アプリ必須・価格）は公式情報ベースで正直に整理しました。</p><a class="feature-hub-btn" href="/features/ai-desk-partner-htc-vivee/">コラムを読む →</a></div>
+    <div class="feature-hub-card"><span class="feature-hub-badge">【PR】異世界風ストーリーコラム</span><h2 class="feature-hub-title"><a href="/features/ai-desk-partner-htc-vivee/">転生したら机の上に相棒がいた件。契約したのは手のひらAIでした</a></h2><p class="feature-hub-desc">転生したら机の上に小さな相棒がいた。異世界風の物語で、なでると表情が変わり個性が育つ手のひらAI「HTC VIVEE」を紹介。物語はフィクション、スマホAIとの違いや価格19,900円・18歳以上・専用アプリ必須・IPX4といった注意点は公式情報ベースで正直に整理しました。</p><a class="feature-hub-btn" href="/features/ai-desk-partner-htc-vivee/">コラムを読む →</a></div>
     ${hubCardsHtml}
   </div>
 </main>
@@ -41405,6 +41405,18 @@ ${renderFooter()}
       `
     }).join('')
 
+    const viveeFunnelMap = {
+      'buddy-master-servant-10': { heading: '相棒の絆を、現実の机でも味わうなら', body: '命を預け合うバディや主従の絆に胸が熱くなった人へ。現実の机の上にも、声をかけると返事をし、なでると表情を変え、関わるほど個性が育つとされる小さな相棒がいます。剣の師匠ほど頼もしくはありませんが、「そばにいる相手がいる」という感覚を異世界風の物語で描いたコラムです。', anchor: '机の上の相棒と契約する物語コラムを読む' },
+      'fluffy-familiar-beast-10': { heading: 'モフモフのお手入れ欲、次は「なでる」へ', body: '神獣の毛並みを整える癒やしに浸ったあとは、触れることで反応が返ってくる存在にも目が向きます。手のひらAI「HTC VIVEE」は毛並みこそありませんが、タッチや振る動きに表情で応える設計です。なでる行為そのものが会話になる相棒を、物語形式で紹介しています。', anchor: 'なでると表情が変わる手のひらAIの話を読む' },
+      'fluffy-pets-healing-slowlife-10': { heading: '小さな相棒と暮らす日常を、机の上でも', body: '庭先で小さな動物たちと過ごす穏やかな暮らしが好きな人なら、作業机の上に表情のある小さな存在がいる日常にも惹かれるかもしれません。声で返事をし、関わりの中で個性が育つとされる相棒との暮らしを、異世界風ストーリーで描きました。', anchor: '小さな相棒が机にいる日常を描いたコラムを読む' },
+      'isekai-reincarnated-monster-tamer-10': { heading: '言葉を交わすパートナーが現実にいたら', body: '魔物と心を通わせ、種族の壁を越えるパートナーシップが魅力のこのテーマ。現実でも、話しかけると声で返事をする小さなAIパートナーが登場しています。魔物ほど強くはありませんが、「言葉が返ってくる相棒」という構図を物語で楽しめるコラムです。', anchor: '声で返事をする相棒と契約する物語を読む' },
+      'isekai-reincarnated-spirit-beast-summoner-familiar-10': { heading: '召喚した使い魔を、机の上に置くなら', body: '式神や使魔を召喚する術式の代わりに必要なのは、専用アプリとスマートフォン。手のひらサイズのAI「HTC VIVEE」は、なでると表情が変わり、個性が育つと案内されています。使い魔を迎える気分で読める、契約をテーマにした異世界風コラムです。', anchor: '使い魔を召喚する代わりに契約した話を読む' },
+      'isekai-reincarnated-spirit-contract-elemental-10': { heading: '精霊契約の「選ばれる感覚」を日常で', body: '精霊に愛され、契約によって関係が深まっていく物語が好きな人へ。現実の相棒は精霊ではありませんが、最初から完成した人格ではなく、関わり方の積み重ねで個性が育つ設計だとされています。その「関係が育つ」感覚を、机の上の小さな存在との物語で描きました。', anchor: '精霊契約みたいな相棒との出会いを描くコラムを読む' },
+      'isekai-slowlife-mofumofu-tamer-10': { heading: '従魔とのスローライフ、現実版は机の上から', body: 'もふもふ従魔とまったり過ごすスローライフに癒やされたら、現実の作業机にも小さな相棒を置く発想はいかがでしょう。声をかけ、なでて、表情の変化を眺める。そんな静かな日常を、神獣契約の気分で読める物語コラムに仕立てています。', anchor: '従魔テイマーの気分で読む相棒コラムを読む' },
+      'monster-tamer-evolution-10': { heading: '育てる楽しさは、進化ツリーの外にもある', body: '最弱の存在を育て上げ、姿が変わっていく過程が好きな人へ。手のひらAI「HTC VIVEE」は進化こそしませんが、完成品のキャラクターではなく、関わるほど個性が育つとされる点が育成ものに通じます。育てる楽しさの現実版を、異世界風の物語で紹介しています。', anchor: '育つ個性を持つ小さな相棒の物語を読む' }
+    }
+    const viveeFunnel = viveeFunnelMap[f.slug]
+    const viveeFunnelHtml = viveeFunnel ? `<section style="background:#fcf9f2;border:1px solid #ebd9b5;border-left:5px solid #8b672d;border-radius:8px;padding:22px;margin:40px 0;"><p style="margin:0 0 6px;font-size:12px;font-weight:bold;color:#8b672d;">【PR】異世界風ストーリーコラム</p><h2 style="margin:0 0 10px;font-size:20px;">${viveeFunnel.heading}</h2><p style="font-size:14px;line-height:1.9;color:#4a574e;margin:0 0 14px;">${viveeFunnel.body}物語部分はフィクションで、製品情報は公式仕様ベースです（実機レビューではありません）。本体19,900円、18歳以上、専用アプリとスマホが必須という現実の条件も含めて整理しています。</p><a href="/features/ai-desk-partner-htc-vivee/" style="display:inline-flex;align-items:center;gap:6px;background:#17221f;color:#fff;padding:10px 20px;border-radius:5px;font-size:13.5px;font-weight:bold;text-decoration:none;">${viveeFunnel.anchor} ➔</a></section>` : ''
     const guideHtml = (f.guideSections || []).map(sec => `
       <section class="faq-section" style="margin-top:32px;">
         <h2>${escapeXml(sec.heading)}</h2>
@@ -41529,6 +41541,8 @@ ${renderHeader('/features/')}
       <a href="https://hb.afl.rakuten.co.jp/hsc/570202c9.ad3cd4ba.5446e4f3.10821450/?link_type=pict&ut=eyJwYWdlIjoic2hvcCIsInR5cGUiOiJwaWN0IiwiY29sIjoxLCJjYXQiOjEsImJhbiI6MTY3NDAxLCJhbXAiOmZhbHNlfQ%3D%3D" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hsb/570202c9.ad3cd4ba.5446e4f3.10821450/?me_id=2101008&me_adv_id=167401&t=pict" border="0" style="margin:2px; max-width:100%; height:auto;" alt="楽天カード新規入会キャンペーン" title="楽天カード新規入会キャンペーン"></a>
     </div>
   </div>` : ''}
+
+  ${viveeFunnelHtml}
 
   ${faqSectionHtml}
 
