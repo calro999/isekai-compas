@@ -33968,5 +33968,40 @@
     "sourceUrl": "https://books.rakuten.co.jp/rk/b9b8aa570d3c3b298638d67b40808fcc/",
     "source": "rakuten-kobo",
     "publishedAt": "2026-12-23T13:39:37.096Z"
+  },
+  {
+    "id": "1990000553011",
+    "slug": "1990000553011",
+    "title": "生き生きシニアの日常生活と小説創作術",
+    "author": "牧丘冬美",
+    "seriesName": "",
+    "genre": "異世界・ファンタジー",
+    "tags": [
+      "牧丘冬美",
+      "シニアライフ",
+      "時代小説創作",
+      "定年後の生き方",
+      "執筆ルーティン",
+      "セカンドライフ",
+      "免許返納",
+      "エッセイ"
+    ],
+    "badge": "新着",
+    "color": "gold",
+    "cover": "https://thumbnail.image.rakuten.co.jp/@0_mall/rakutenkobo-ebooks/cabinet/3986/2000022913986.jpg?_ex=200x200",
+    "description": "定年後のリアルな日常と、驚異の時代小説創作術が交差する異色の感動作。著者・牧丘冬美が、免許返納や年金問題といったシニア世代の切実な現実をユーモアとペーソスを交えて描きます。さらに後半では、一週間で一冊を書き上げる独自の執筆ルーティンやプロット術を惜しみなく公開。セカンドライフを豊かに生きるヒントと、創作意欲を刺激するノウハウが詰まった一冊です。",
+    "aiIntro": "セカンドライフのリアルな日常と、そこから生まれた独自の小説執筆術を徹底解説。シニアライフの共感と創作の実用性を兼ね備えた一冊の魅力を、読者の心に響く言葉で深く掘り下げます。",
+    "readerTypes": [
+      "定年退職を迎え、これからの生きがいやセカンドライフの送り方に興味がある層",
+      "時代小説の書き方や、短期間で本を書き上げる執筆術に関心のある創作者",
+      "シニア世代のリアルな日常や葛藤を描いた心温まるエッセイが好きな読者"
+    ],
+    "price": 400,
+    "salesDate": "2026年12月17日",
+    "salesType": "0",
+    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/54d2a438.4bc4abc2.54d2a439.aa1be583/?pc=https%3A%2F%2Fbooks.rakuten.co.jp%2Frk%2Fe06bfa43c83038069a7522335da6134f%2F&m=https%3A%2F%2Fbooks.rakuten.co.jp%2Frk%2Fe06bfa43c83038069a7522335da6134f%2F",
+    "sourceUrl": "https://books.rakuten.co.jp/rk/e06bfa43c83038069a7522335da6134f/",
+    "source": "rakuten-kobo",
+    "publishedAt": "2026-12-23T19:56:40.272Z"
   }
 ]
