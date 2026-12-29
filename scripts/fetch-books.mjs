@@ -312,6 +312,7 @@ async function writeIndex(books) {
 - [タグ一覧](${siteUrl}/tags/): 作品をテーマ・属性別に検索
 - [作者一覧](${siteUrl}/authors/): 作者から検索
 - [転生したら机の上に相棒がいた件。契約したのは手のひらAIでした](${siteUrl}/features/ai-desk-partner-htc-vivee/): 【PR】異世界風ストーリーコラム。手のひらAIパートナーHTC VIVEEの公式仕様と注意点（本体19,900円、18歳以上、専用アプリとスマホ必須、IPX4）
+- [異世界ラノベの読み放題は元が取れる？Kindle+の料金と対象条件を先に確認](${siteUrl}/features/kindle-plus-isekai-reading/): PR。Kindle+（旧Kindle Unlimited）通常月額980円（税込）、2027年1月4日申込分までは対象者限定で最初の3か月合計99円。対象条件と自動更新の注意点
 
 ## 登録作品データベース (全${books.length}シリーズ)
 
@@ -1482,6 +1483,7 @@ Sitemap: ${siteUrl}/sitemap.xml
 - [新刊・最新発売情報](${siteUrl}/new/): 最新刊および1週間以内の予約・発売予定作品
 - [おすすめ特集一覧](${siteUrl}/features/): 主人公最強・スローライフ・頭脳戦などのテーマ別厳選作品
 - [転生したら机の上に相棒がいた件。契約したのは手のひらAIでした](${siteUrl}/features/ai-desk-partner-htc-vivee/): 異世界風ストーリーコラム。手のひらAIパートナーHTC VIVEEの公式仕様と注意点
+- [異世界ラノベの読み放題は元が取れる？Kindle+の料金と対象条件を先に確認](${siteUrl}/features/kindle-plus-isekai-reading/): PR。Kindle+（旧Kindle Unlimited）通常月額980円（税込）、2027年1月4日申込分までは対象者限定で最初の3か月合計99円。対象条件と自動更新の注意点
 - [作品徹底比較](${siteUrl}/compare/): 第1話原点ストーリー・設定・読後感の2作品比較レビュー
 - [タグから探す](${siteUrl}/tags/): 設定・世界観・ジャンル別タグ一覧
 - [作者一覧](${siteUrl}/authors/): 人気ライトノベル・漫画作家ディレクトリ
