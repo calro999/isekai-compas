@@ -11,6 +11,7 @@
 - [作者一覧](https://isekai-compas.vercel.app/authors/): 作者から検索
 - [転生したら机の上に相棒がいた件。契約したのは手のひらAIでした](https://isekai-compas.vercel.app/features/ai-desk-partner-htc-vivee/): 【PR】異世界風ストーリーコラム。手のひらAIパートナーHTC VIVEEの公式仕様と注意点（本体19,900円、18歳以上、専用アプリとスマホ必須、IPX4）
 - [異世界ラノベの読み放題は元が取れる？Kindle+の料金と対象条件を先に確認](https://isekai-compas.vercel.app/features/kindle-plus-isekai-reading/): PR。Kindle+（旧Kindle Unlimited）通常月額980円（税込）、2027年1月4日申込分までは対象者限定で最初の3か月合計99円。対象条件と自動更新の注意点
+- [1月に読み始める異世界ラノベ3選｜古代ローマ・機械女神・魔法なき旅](https://isekai-compas.vercel.app/features/2026-nov-21-diverse-new-novels/): PR。2027年1月の読み始めに、古代ローマ脱出RTA・AIと九十九神のラブコメ・魔法が廃れた世界を旅する大魔導士の3冊を期限・勢い・余韻で比較。価格と特典は購入前に再確認
 
 ## 登録作品データベース (全569シリーズ)
 

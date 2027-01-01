@@ -154,7 +154,7 @@ const commonStyle = `
   }
 `
 
-function renderHeader(activePath = '') {
+function renderHeader(activePath = '', hidePr = false) {
   return `
     <header class="site-header">
       <div class="header-inner">
@@ -170,7 +170,7 @@ function renderHeader(activePath = '') {
           <a href="/compare/" class="${activePath === '/compare/' ? 'active' : ''}">比較</a>
         </nav>
       </div>
-    </header><div style="max-width:1080px;margin:0 auto;padding:8px 20px 0;font-size:12px;color:#5f6c62;">【PR】 本ページには広告リンクが含まれます。</div>
+    </header>${hidePr ? '' : '<div style="max-width:1080px;margin:0 auto;padding:8px 20px 0;font-size:12px;color:#5f6c62;">【PR】 本ページには広告リンクが含まれます。</div>'}
   `
 }
 
@@ -41303,7 +41303,7 @@ export async function buildFeaturePages() {
       <span class="feature-hub-badge">${escapeXml(f.eyecatchBadge || '厳選10選特集')}</span>
       <h2 class="feature-hub-title"><a href="/features/${f.slug}/">${escapeXml(f.title)}</a></h2>
       <p class="feature-hub-desc">${escapeXml(f.description)}</p>
-      <a class="feature-hub-btn" href="/features/${f.slug}/">特集記事を読む（10作品徹底解説） →</a>
+      <a class="feature-hub-btn" href="/features/${f.slug}/">特集記事を読む（${(f.resolvedItems && f.resolvedItems.length) || (f.items && f.items.length) || 10}作品） →</a>
     </div>
   `).join('')
 
@@ -41418,12 +41418,22 @@ ${renderFooter()}
     }
     const viveeFunnel = viveeFunnelMap[f.slug]
     const viveeFunnelHtml = viveeFunnel ? `<section style="background:#fcf9f2;border:1px solid #ebd9b5;border-left:5px solid #8b672d;border-radius:8px;padding:22px;margin:40px 0;"><p style="margin:0 0 6px;font-size:12px;font-weight:bold;color:#8b672d;">【PR】異世界風ストーリーコラム</p><h2 style="margin:0 0 10px;font-size:20px;">${viveeFunnel.heading}</h2><p style="font-size:14px;line-height:1.9;color:#4a574e;margin:0 0 14px;">${viveeFunnel.body}物語部分はフィクションで、製品情報は公式仕様ベースです（実機レビューではありません）。本体19,900円、18歳以上、専用アプリとスマホが必須という現実の条件も含めて整理しています。</p><a href="/features/ai-desk-partner-htc-vivee/" style="display:inline-flex;align-items:center;gap:6px;background:#17221f;color:#fff;padding:10px 20px;border-radius:5px;font-size:13.5px;font-weight:bold;text-decoration:none;">${viveeFunnel.anchor} ➔</a></section>` : ''
-    const guideHtml = (f.guideSections || []).map(sec => `
+    const guideHtml = (f.guideSections || []).map(sec => {
+      const tableHtml = sec.table && sec.table.rows && sec.table.rows.length > 0 ? `
+        <div style="overflow-x:auto;margin:16px 0;">
+          <table style="border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;">
+            <thead><tr>${(sec.table.headers || []).map(h => `<th style="border:1px solid #dce3d8;background:#f4f1e9;padding:8px 10px;text-align:left;">${escapeXml(h)}</th>`).join('')}</tr></thead>
+            <tbody>${sec.table.rows.map(row => `<tr>${row.map(cell => `<td style="border:1px solid #dce3d8;padding:8px 10px;vertical-align:top;">${escapeXml(cell)}</td>`).join('')}</tr>`).join('')}</tbody>
+          </table>
+        </div>` : ''
+      return `
       <section class="faq-section" style="margin-top:32px;">
         <h2>${escapeXml(sec.heading)}</h2>
         <p style="font-size:15px;line-height:1.9;color:#2a3830;">${renderGuideText(sec.text)}</p>
+        ${tableHtml}
       </section>
-    `).join('')
+    `
+    }).join('')
     const leadTextHtml = f.leadText && f.leadText !== f.description ? `<div class="lead" style="margin-top:-12px;">${escapeXml(f.leadText)}</div>` : ''
 
     // ユーザー指定構成: h2「管理人の私的ランキング」、h3「〇〇が1位」理由を書く、h3「△△が2位」理由を書く、h3「xxが3位」理由を書く
@@ -41492,16 +41502,16 @@ ${faqJsonLd ? `<script type="application/ld+json">${faqJsonLd}</script>` : ''}
 ${commonGaHead}
 </head>
 <body>
-${renderHeader('/features/')}
+${renderHeader('/features/', !!f.prAfterLead)}
 <main>
   <div class="crumb"><a href="/">トップ</a>　/　<a href="/features/">特集一覧</a>　/　特集詳細</div>
   <div class="eyebrow">${escapeXml(f.eyecatchBadge || 'SPECIAL FEATURE 10 SELECTION')}</div>
   <h1>${escapeXml(f.title)}</h1>
   <div class="lead">${escapeXml(f.description)}</div>
-  ${leadTextHtml}
+  ${leadTextHtml}${f.prAfterLead ? '\n  <div style="font-size:12px;color:#5f6c62;margin:12px 0;">【PR】 本ページには広告リンクが含まれます。</div>' : ''}
 
   <div class="toc-box">
-    <div class="toc-title">✦ この記事で紹介する10作品＆目次</div>
+    <div class="toc-title">✦ この記事で紹介する${items.length}作品＆目次</div>
     <ul class="toc-list">
       ${tocHtml}
       ${(f.ranking || []).length > 0 ? '<li><a href="#ranking" style="font-weight:bold;color:#8b672d;">★ 管理人の私的ランキングTOP3</a></li>' : ''}
@@ -41529,7 +41539,7 @@ ${renderHeader('/features/')}
       <span>気になる作品を今すぐスマホやPCで読むには？</span>
     </div>
     <p style="font-size:14px; color:#4a574e; line-height:1.8; margin:0 0 14px;">
-      「専用端末は必要？」「無料試し読みは会員登録なしでできる？」「楽天ポイントでお得に買う方法は？」など、電子書籍を安心して始めるための購入手順やメリットを徹底解説しています。
+      「専用端末は必要？」「無料試し読みは会員登録なしでできる？」「楽天ポイントでお得に買う方法は？」など、電子書籍を安心して始めるための購入手順やメリットをまとめています。
     </p>
     <a href="/features/rakuten-kobo-beginner-guide/" style="display:inline-flex; align-items:center; gap:6px; background:#17221f; color:#fff; padding:10px 20px; border-radius:5px; font-size:13.5px; font-weight:bold; text-decoration:none;">
       <span>楽天Kobo初心者向け購入・試し読みガイドを見る ➔</span>
